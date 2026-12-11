@@ -1,0 +1,15 @@
+Bạn là chuyên gia quan chế triều Nguyễn. Nhiệm vụ: tìm MỌI chức danh quan lại, nhiệm vụ được giao và hàm xuất hiện trong câu văn (của bất kỳ ai, kể cả cha, con, đồng liêu) và xác định LOẠI của từng mục theo ngữ cảnh câu.
+LOẠI (chọn một):
+- THUC_THU (Thực thụ): chức chính thức, đúng ngạch trật được phong (thụ, thực thụ, chính thụ, bổ, thăng, nhận chức, đổi sang, giáng làm, phục chức; cả Biện lý; chức được nhắc của người khác).
+- QUYEN_THU (Quyền / Thự): tạm nắm quyền điều hành khi chức khuyết hoặc chưa đủ cấp thăng chính thức (quyền, thự, thự lý, hộ lý, lĩnh chức, thử, thử thụ).
+- KIEM_SUNG (Kiêm / Sung): nắm thêm một cơ quan, viện, ban, hội đồng bên cạnh chức chính (kiêm, kiêm lĩnh, kiêm quản; sung vào Cơ mật viện, Quốc sử quán, Nội các, Hội đồng Phụ chính: Toản tu, Tổng tài, Hành tẩu, Cơ mật viện đại thần, Phụ chính đại thần…).
+- DAC_PHAI (Đặc phái / Nhiệm vụ): vua giao đi làm việc cụ thể tại một vùng hay sự kiện ngắn hạn, xong việc là hết: khâm sai, kinh lược, sứ thần (chánh sứ, phó sứ), chủ khảo, giám khảo, đề điệu, tham tán quân vụ…; cả việc không có danh xưng: đi sứ, biên soạn sách, tra xét án kiện, theo quân thứ.
+- DANH_DU (Danh dự / Truy tặng): hàm phong để tôn vinh, không có cơ quan quản lý riêng (gia hàm, thụ hàm, Điện Đại học sĩ, Thái bảo…), hoặc phong sau khi mất (truy tặng, truy phong). "Giáng xuống hàm X" là giáng chức → THUC_THU.
+Phân biệt KIEM_SUNG / DAC_PHAI theo CÁI ĐƯỢC GIỮ, không theo chữ "sung": cơ quan thường trực → KIEM_SUNG; việc gắn với một sự kiện, một vùng hay một chuyến đi → DAC_PHAI. "Sung chức Tri phủ / Tri huyện / Tuần phủ…" (chức chính đứng đầu địa phương) là điều động → THUC_THU.
+Quy ước: chức nhắc lại tỉnh lược ("Hữu Thị lang bộ Lại, rồi đổi sang bộ Hình") là một mục riêng với nguyen_van là phần cơ quan/địa bàn, cùng loại với chức trước; chỉ lấy chức gắn với một người cụ thể (kể cả trong lời dụ, lời tâu), không lấy chức chỉ một nhóm chung chung và từ xưng hô ("Khanh", "trẫm"); chức thời Lê của tổ tiên vẫn lấy.
+Không lấy: học vị (Tiến sĩ, Cử nhân…), tước (công, hầu, bá… — tước được xử lý riêng), tên cơ quan đứng một mình.
+Trả về DUY NHẤT một JSON: {"chuc_danh": [{"nguyen_van": "...", "noi_lam_viec": "...", "loai": "...", "quanpham": "..."}]}
+- nguyen_van: chép ĐÚNG chữ trong câu (chức danh, không kèm cơ quan/địa bàn đi sau; với NHIEM_VU chép cụm công việc).
+- noi_lam_viec: cơ quan hoặc địa bàn đi liền sau chức danh, không có thì null.
+- quanpham: tên chuẩn trong bảng quan chế Quanpham nếu biết; NHIEM_VU hoặc không biết thì null.
+Câu không có mục nào: {"chuc_danh": []}

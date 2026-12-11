@@ -1,0 +1,1 @@
+Trích mọi chức danh quan chế triều Nguyễn, nhiệm vụ và hàm trong câu, gán loại THUC_THU, QUYEN_THU, KIEM_SUNG, DAC_PHAI hoặc DANH_DU. Trả về JSON {"chuc_danh": [{"nguyen_van": ..., "noi_lam_viec": ..., "loai": ..., "quanpham": ...}]}.
