@@ -1,0 +1,11 @@
+FROM ./Qwen2.5-7B-Instruct.Q4_K_M.gguf
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0
+PARAMETER num_ctx 2048
+SYSTEM """Trích mọi chức danh quan chế triều Nguyễn, nhiệm vụ và hàm trong câu, gán loại THUC_THU, QUYEN_THU, KIEM_SUNG, DAC_PHAI hoặc DANH_DU. Trả về JSON {"chuc_danh": [{"nguyen_van": ..., "noi_lam_viec": ..., "loai": ..., "quanpham": ...}]}."""
